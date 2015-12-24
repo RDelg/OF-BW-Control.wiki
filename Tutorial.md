@@ -107,5 +107,16 @@ The algorithm will have the next output:
 The monitor is based in the _MultipartReq_ and _MultipartRes_ messages of OpenFlow 1.3 protocol. It sends to the switch the _MultipartRes_ requesting all the counters about meters. Each meter is associated with an user (less the port meters) so with two continuous messages is possible to calculate the bandwidth usage of the users.
 
 
+When the monitor sees that a user is using a critical bandwidth (close to his allocated limit) calls the balance algorithm to balance the network.
 
+### packet_in handler
+
+When a packet arrives to the controller is because there is not forwarding rule in the OpenFlow Switch. The first thing to do is verify if the packet comes from a new port or a new register user to create the unique meter in the switch. If user meter is created, then the balance algorithm is called. After that, the handler inserts the forwarding flows in the OpenFlow Switch.
+
+Since OpenFlow 1.3 the OpenFlow Switch has more than just one flow table. We use that to organize the flows in the following way:
+
+* Table 0: Qos Flows
+* Table 1: Forwarding flows.
+
+### 
 
