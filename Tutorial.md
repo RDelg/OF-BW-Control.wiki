@@ -52,3 +52,60 @@ Optionally we can run the `Rest.py` script instead `Switch.py`, which creates a 
 * The bandwidth used, allotated and requested for the registers users of the network. Url: `{Controller IP}/bandwidth/{dpid}`
 
 Now we can check if it works doing a ping between all the hosts of Mininet with the command `pingall` and doing some `iperf` tests between the hosts.
+
+## How does it work?
+
+OF-BW-Control works using the meter table to limit the users' bandwidth dynamically. The dynamism is given by the network feedback which uses OpenFlow messages to report different events and monitoring the bandwidth usage.
+
+### Balance algorithm 
+
+The balance algorithm is implemented in _rate_control()_ function, which basically recives three arguments:
+* max bandwidth in form of int
+* requested bandwidth in form of a Dict where the key is the source MAC and the value the max badwidth in kbps. Ej: `{'000000000001':2000, '000000000002':5000}`. This is given by the data base.
+* used bandwidth, similar to requested but this include the used bandwidth given by the monitor.
+
+Some examples of the algorithm:
+
+Suppose a channel with a limit of 100 Mbps with 7 registered hosts and the data base is the following:
+
+    {
+	'000000000001':10000,
+	'000000000002':20000,
+	'000000000003':30000,
+	'000000000004':10000,
+	'000000000005':20000,
+	'000000000006':10000,
+	'000000000007':30000
+    }
+
+And the monitor sees this usage:
+
+    {
+	'000000000001':10000,
+	'000000000002':18000,
+	'000000000003':16000,
+	'000000000004':6000,
+	'000000000005':17000,
+	'000000000006':9000,
+	'000000000007':24000
+    }
+
+The algorithm will have the next output:
+
+    {
+	'000000000001':10000,
+	'000000000002':17000,
+	'000000000003':18000,
+	'000000000004':10000,
+	'000000000005':17000,
+	'000000000006':10000,
+	'000000000007':18000
+    }
+
+### Monitoring
+
+The monitor is based in the _MultipartReq_ and _MultipartRes_ messages of OpenFlow 1.3 protocol. It sends to the switch the _MultipartRes_ requesting all the counters about meters. Each meter is associated with an user (less the port meters) so with two continuous messages is possible to calculate the bandwidth usage of the users.
+
+
+
+
