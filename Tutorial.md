@@ -118,5 +118,8 @@ Since OpenFlow 1.3 the OpenFlow Switch has more than just one flow table. We use
 * Table 0: Qos Flows
 * Table 1: Forwarding flows.
 
-### 
+### flow_removed_handler
 
+It is possible to mark the flows in the switch to inform when they are deleted. It is done by the flag `ofproto.OFPFF_SEND_FLOW_REM`. The application marks QoS Flows which also have an _idle_timeout_, so when one of them is deleted the OpenFlow Switch inform it to the controller.
+
+When the controller revices this event, it deletes all the information about the user, because when there is no more traffic for a period of time it is usually because the user has disconnected. Then the function calls the balance algorith to reallocate the bandwidth.
