@@ -11,7 +11,7 @@ Welcome to the OpenFlow BandWidth Control tutorial.
 
 First we have to install [Mininet](http://mininet.org/download/).
 
-Mininet use [Open vSwitch (OVS)](http://openvswitch.org/) by default, but OVS doesn't support meters, so we have to install [CPqD Switch](https://github.com/CPqD/ofsoftswitch13).
+Mininet uses [Open vSwitch (OVS)](http://openvswitch.org/) by default, but OVS doesn't support meters, so we have to install [CPqD Switch](https://github.com/CPqD/ofsoftswitch13).
 
 The easiest way is using the `install.sh` script in Mininet folder:
 
