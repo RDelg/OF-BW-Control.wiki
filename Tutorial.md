@@ -111,7 +111,7 @@ When the monitor sees that a user is using a critical bandwidth (close to his al
 
 ### packet_in handler
 
-When a packet arrives to the controller is because there is not forwarding rule in the OpenFlow Switch. The first thing to do is verify if the packet comes from a new port or a new register user to create the unique meter in the switch. If user meter is created, then the balance algorithm is called. After that, the handler inserts the forwarding flows in the OpenFlow Switch.
+When a packet arrives to the controller is because there is not forwarding rule in the OpenFlow Switch. The first thing to do is verify if the packet comes from a new port or a new register user to create the unique meter in the switch. If a user meter is created, then the balance algorithm is called. After that, the handler inserts the forwarding flows in the OpenFlow Switch.
 
 Since OpenFlow 1.3 the OpenFlow Switch has more than just one flow table. We use that to organize the flows in the following way:
 
