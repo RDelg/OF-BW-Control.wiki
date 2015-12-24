@@ -51,4 +51,4 @@ Optionally we can run the `Rest.py` script instead `Switch.py`, which creates a 
 * The MAC table: it shows the MAC to port table using the url `{Controller IP}/mactable/{dpid}`
 * The bandwidth used, allotated and requested for the registers users of the network. Url: `{Controller IP}/bandwidth/{dpid}`
 
-Now we can check if it works doing a ping between all the hosts of Mininet with the commando `pingall` and doing some `iperf` tests between the hosts.
+Now we can check if it works doing a ping between all the hosts of Mininet with the command `pingall` and doing some `iperf` tests between the hosts.
