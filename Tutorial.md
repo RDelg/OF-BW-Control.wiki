@@ -23,7 +23,7 @@ Optionally, we can install the most recent OVS release from the LTS series. This
     cd  $HOME/
     mininet/util/install.sh -V 2.3.2
 
-Finally, we have to install Ryu Controller:
+Finally, we install Ryu Controller:
 
     git clone git://github.com/osrg/ryu.git 
     cd ryu; python ./setup.py install
