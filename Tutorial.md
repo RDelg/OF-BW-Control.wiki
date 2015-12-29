@@ -53,7 +53,7 @@ Next we run the Ryu application:
 
 Optionally we can run the `Rest.py` script instead `Switch.py`, which creates a REST API where we can view:
 
-* The MAC table: it shows the MAC to port table using the url `http://{Controller IP}:8080/mactable/{dpid}`, where _dpid _ is the datapath ID corresponding to the switch.
+* The MAC table: it shows the MAC to port table using the url `http://{Controller IP}:8080/mactable/{dpid}`, where _dpid_ is the datapath ID corresponding to the switch.
 * The bandwidth used, allotated and requested for the registers users of the network. Url: `http://{Controller IP}:8080/bandwidth/{dpid}`
 
 
