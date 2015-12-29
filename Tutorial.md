@@ -28,6 +28,11 @@ Finally, we install Ryu Controller:
     git clone git://github.com/osrg/ryu.git 
     cd ryu; python ./setup.py install
 
+And the additional Python libraries:
+
+    cd ryu/tools
+    pip install -r pip-requires
+
 ## Using OF-BW-Control
 
 First we have to copy the code:
@@ -48,8 +53,10 @@ Next we run the Ryu application:
 
 Optionally we can run the `Rest.py` script instead `Switch.py`, which creates a REST API where we can view:
 
-* The MAC table: it shows the MAC to port table using the url `http://{Controller IP}:8080/mactable/{dpid}`
+* The MAC table: it shows the MAC to port table using the url `http://{Controller IP}:8080/mactable/{dpid}`, where _dpid _ is the datapath ID corresponding to the switch.
 * The bandwidth used, allotated and requested for the registers users of the network. Url: `http://{Controller IP}:8080/bandwidth/{dpid}`
+
+
 
 Now we can check if it works doing a ping between all the hosts of Mininet with the command `pingall` and doing some `iperf` tests between the hosts.
 
