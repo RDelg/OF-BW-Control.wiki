@@ -55,6 +55,7 @@ Optionally we can run the `Rest.py` script instead `Switch.py`, which creates a 
 
 * The MAC table: it shows the MAC to port table using the url `http://{Controller IP}:8080/mactable/{dpid}`, where _dpid_ is the datapath ID corresponding to the switch.
 * The bandwidth used, allotated and requested for the registers users of the network. Url: `http://{Controller IP}:8080/bandwidth/{dpid}`
+* The switch flows by the url `http://{Controller IP}:8080/flows/{dpid}`
 
 
 
