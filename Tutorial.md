@@ -39,10 +39,6 @@ First we have to copy the code:
 
     git clone https://github.com/RDelg/OF-BW-Control.git
 
-Then we have to edit the line 25 of `Switch.py` and put the full directory of the file (you can use the command `pwd` to see it):
-
-     with open('{Directory}/OF-BW-Control/subs.json') as data_file: 
-
 After we run the topology with the `topo.py` script:
 
     sudo python topo.py
